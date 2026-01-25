@@ -80,25 +80,6 @@ services:
           path: yarn.lock
     networks:
       - default
-      - traefik_default
-    labels:
-      com.centurylinklabs.watchtower.enable: "true"
-      traefik.docker.network: traefik_default
-      traefik.enable: true
-      traefik.http.routers.my-medusa-store.entrypoints: websecure
-      traefik.http.routers.my-medusa-store.rule: Host(`${SERVICE_NAME_OVERRIDE:-my-medusa-store}.${DOMAIN_NAME:-local}`)
-      traefik.http.routers.my-medusa-store.service: my-medusa-store
-      traefik.http.routers.my-medusa-store.tls: true
-      traefik.http.routers.my-medusa-store.tls.certresolver: letsencrypt-cloudflare-dns-challenge
-      traefik.http.services.my-medusa-store.loadbalancer.server.port: 9000
-      local.yacht.port.9000: WebUI
-      traefik.http.routers.my-medusa-store-admin.entrypoints: websecure
-      traefik.http.routers.my-medusa-store-admin.rule: Host(`${SERVICE_NAME_OVERRIDE:-my-medusa-store}-admin.${DOMAIN_NAME:-local}`)
-      traefik.http.routers.my-medusa-store-admin.service: my-medusa-store-admin
-      traefik.http.routers.my-medusa-store-admin.tls: true
-      traefik.http.routers.my-medusa-store-admin.tls.certresolver: letsencrypt-cloudflare-dns-challenge
-      traefik.http.services.my-medusa-store-admin.loadbalancer.server.port: 5173
-      local.yacht.port.5173: WebUI
 
 volumes:
   postgres_data:
@@ -106,5 +87,3 @@ volumes:
 networks:
   default:
     driver: bridge
-  traefik_default:
-    external: true
